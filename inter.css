@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: url('parulimg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f1f5f9;
+}
+
+.container {
+    max-width: 650px;
+    width: 90%;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border-color: #00d4ff;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2.2em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #1e293b;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, #00d4ff, #0077ff);
+    border-radius: 2px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#enrollmentNumber {
+    padding: 12px 20px;
+    width: 280px;
+    border: 2px solid #e5e7eb;
+    border-radius: 25px;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 1);
+    color: #374151;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#enrollmentNumber::placeholder {
+    color: #888888;
+}
+
+#enrollmentNumber:focus {
+    background: rgba(255, 255, 255, 1);
+    border-color: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3), 0 6px 20px rgba(0, 0, 0, 0.15);
+    transform: scale(1.02);
+}
+
+.input-group label {
+    display: none; /* cleaner, floating label removed */
+}
+
+.btn {
+    padding: 12px 25px;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.search-btn {
+    background: linear-gradient(45deg, #00d4ff, #0077ff);
+}
+
+.reset-btn {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+}
+
+.btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.result-container {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 1);
+    display: none;
+    animation: fadeIn 0.6s ease;
+    border: 2px solid #d1d5db;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.field {
+    margin-bottom: 12px;
+    padding: 10px 15px;
+    border-bottom: 1px solid #e5e7eb;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    color: #374151;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.field:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.field b {
+    font-weight: 600;
+    color: #1f2937;
+    display: inline-block;
+    min-width: 120px;
+    margin-right: 10px;
+}
+
+.label {
+    font-weight: 600;
+    color: #374151;
+    display: inline-block;
+    width: 120px;
+    font-size: 14px;
+}
+
+.value {
+    color: #1e40af;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Error and success states */
+.result-container.error-state {
+    background: #fef2f2;
+    border-color: #f87171;
+    color: #dc2626;
+    font-weight: 500;
+}
+
+.result-container.success-state {
+    background: rgba(255, 255, 255, 1);
+    border-color: #22c55e;
+}
+
+/* Ensure result container is visible when shown */
+.result-container[style*="block"] {
+    display: block !important;
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 3px solid #fff;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Developer Credits */
+.developer-credits {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    color: #333333;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+}
+
+.developer-credits:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    border-color: #00d4ff;
+}
+
+.developer-credits h3 {
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #2563eb;
+    text-align: center;
+    font-size: 16px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px;
+}
+
+.developer-credits p {
+    margin: 8px 0;
+    color: #4b5563;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    text-align: center;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+.developer-credits p:hover {
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+    transform: translateX(3px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+
+    #enrollmentNumber {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .btn {
+        width: auto;
+        min-width: 120px;
+    }
+
+    .label {
+        display: block;
+        margin-bottom: 5px;
+        width: 100%;
+    }
+
+    .input-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

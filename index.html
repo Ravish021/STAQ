@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information System - Parul University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="inter.css">
+    
+</head>
+<body>
+    <div class="container">
+        <h1>Student Information System</h1>
+        
+        <div class="input-group">
+            <input type="number"  id="enrollmentNumber" name="enrollmentNumber" placeholder="Enrollment No.">
+            <label for="enrollmentNumber">Enter Enrollment Number</label>
+            <button class="btn search-btn" onclick="searchStudent()">
+                Search
+                <div class="loading"></div>
+            </button>
+            <button class="btn reset-btn" onclick="resetForm()" style="display: none;">
+                Reset
+            </button>
+        </div>
+
+        <div id="resultContainer" class="result-container">
+            <div class="field">
+                <span class="label">Full Name</span>
+                <span class="value" id="fullName"></span>
+            </div>
+            <div class="field">
+                <span class="label">Program</span>
+                <span class="value" id="program"></span>
+            </div>
+            <div class="field">
+                <span class="label">Course</span>
+                <span class="value" id="course"></span>
+            </div>
+            <div class="field">
+                <span class="label">Campus</span>
+                <span class="value" id="campus"></span>
+            </div>
+            <div class="field">
+                <span class="label">Email</span>
+                <span class="value" id="email"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Credits Section -->
+    <div class="developer-credits">
+        <h3>DEVELOPERS</h3>
+        <p>Rajat Pandey</p>
+        <p>Siddhart</p>
+        <p>Ravish Kumar</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
